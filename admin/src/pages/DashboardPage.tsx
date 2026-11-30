@@ -49,8 +49,21 @@ export const DashboardPage: React.FC = () => {
 
   if (!stats) {
     return (
-      <div className="bg-slate-900/90 border border-slate-800/80 rounded-2xl p-8 text-center">
+      <div className="bg-slate-900/90 border border-slate-800/80 rounded-2xl p-8 text-center space-y-4">
         <p className="text-slate-400">Failed to load dashboard data</p>
+        <button
+          onClick={() => {
+            setIsLoading(true);
+            api.get('/admin/dashboard/stats')
+              .then((res) => setStats(res.data.data))
+              .catch((err) => console.error(err))
+              .finally(() => setIsLoading(false));
+          }}
+          className="inline-flex items-center space-x-2 px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-sm font-medium transition-colors"
+        >
+          <RefreshCw className="w-4 h-4" />
+          <span>Retry Loading</span>
+        </button>
       </div>
     );
   }
